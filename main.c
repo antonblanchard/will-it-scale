@@ -28,7 +28,7 @@
 extern char *testcase_description;
 extern void __attribute__((weak)) testcase_prepare(unsigned long nr_tasks) { }
 extern void __attribute__((weak)) testcase_cleanup(void) { }
-extern void *testcase(unsigned long long *iterations, unsigned long nr);
+extern void testcase(unsigned long long *iterations, unsigned long nr);
 
 static char *initialise_shared_area(unsigned long size)
 {
@@ -78,7 +78,7 @@ static void usage(char *command)
 
 struct args
 {
-	void *(*func)(unsigned long long *iterations, unsigned long nr);
+	void (*func)(unsigned long long *iterations, unsigned long nr);
 	unsigned long long *arg1;
 	unsigned long arg2;
 	int poll_fd;
@@ -96,7 +96,8 @@ static void *testcase_trampoline(void *p)
 		ret = poll(&pfd, 1, -1);
 	} while ((ret == -1) && (errno == EINTR));
 
-	return args->func(args->arg1, args->arg2);
+	args->func(args->arg1, args->arg2);
+	return NULL;
 }
 
 static bool use_affinity = true;

@@ -13,7 +13,7 @@
 
 char *testcase_description = "TLB flush of separate file private mapping";
 
-void testcase(unsigned long *iteration, unsigned long nr)
+void testcase(unsigned long long *iteration, unsigned long nr)
 {
 	char tmpfile[] = "/tmp/willitscale.XXXXXX";
 	int fd = mkstemp(tmpfile);

@@ -10,7 +10,7 @@ static char tmpfile[] = "/tmp/willitscale.XXXXXX";
 
 char *testcase_description = "Same file lseek";
 
-void testcase_prepare(unsigned long nr_tasks, unsigned long nr)
+void testcase_prepare(unsigned long nr_tasks)
 {
 	char buf[BUFLEN];
 	int fd = mkstemp(tmpfile);
@@ -21,7 +21,7 @@ void testcase_prepare(unsigned long nr_tasks, unsigned long nr)
 	close(fd);
 }
 
-void testcase(unsigned long long *iterations)
+void testcase(unsigned long long *iterations, unsigned long nr)
 {
 	int fd = open(tmpfile, O_RDWR);
 

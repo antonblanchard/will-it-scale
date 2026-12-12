@@ -13,7 +13,7 @@
 
 char *testcase_description = "TLB flush of anonymous memory private mapping";
 
-void testcase(unsigned long *iteration, unsigned long nr)
+void testcase(unsigned long long *iteration, unsigned long nr)
 {
 	unsigned long pgsize = getpagesize();
 	unsigned long i;
